@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu — Arjun & Priya</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .menu-intro { text-align:center; max-width:560px; margin:0 auto 4rem; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.15rem; line-height:1.9; color:var(--text-mid); }
+
+  .menu-tabs { display:flex; justify-content:center; gap:0; flex-wrap:wrap; margin-bottom:3rem; }
+  .tab-btn {
+    font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase;
+    padding:0.8rem 1.8rem; border:1px solid rgba(201,168,76,0.3);
+    background:transparent; color:var(--text-mid); cursor:pointer;
+    transition:all 0.3s; margin:0 -0.5px;
+  }
+  .tab-btn.active { background:var(--maroon); color:var(--gold-light); border-color:var(--maroon); }
+  .tab-btn:hover:not(.active) { background:var(--ivory-dark); }
+
+  .menu-panel { display:none; }
+  .menu-panel.active { display:block; }
+
+  .menu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:2rem; }
+
+  .menu-category { border:1px solid rgba(201,168,76,0.25); overflow:hidden; background:var(--ivory); }
+  .menu-cat-header {
+    background:var(--maroon); padding:1.2rem 1.8rem;
+    display:flex; align-items:center; gap:0.8rem;
+  }
+  .cat-icon { font-size:1.4rem; }
+  .cat-title { font-family:'Cinzel',serif; font-size:0.72rem; letter-spacing:0.2em; color:var(--gold-light); text-transform:uppercase; }
+  .menu-items { padding:0.5rem 0; }
+  .menu-item {
+    display:flex; align-items:center; gap:0.7rem;
+    padding:0.75rem 1.8rem; border-bottom:1px solid rgba(201,168,76,0.1);
+    transition:background 0.2s;
+  }
+  .menu-item:last-child { border-bottom:none; }
+  .menu-item:hover { background:rgba(201,168,76,0.05); }
+  .m-dot { width:5px; height:5px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+  .m-name { flex:1; font-size:0.88rem; color:var(--text-mid); }
+  .m-tag {
+    font-size:0.62rem; padding:0.15rem 0.55rem; border-radius:2px;
+    letter-spacing:0.05em; white-space:nowrap;
+  }
+  .veg { background:rgba(76,153,76,0.1); color:#2E7D32; border:1px solid rgba(76,153,76,0.25); }
+  .sweet { background:rgba(201,168,76,0.12); color:#7A5A00; border:1px solid rgba(201,168,76,0.3); }
+  .hot { background:rgba(200,50,50,0.1); color:#8B1A1A; border:1px solid rgba(200,50,50,0.2); }
+
+  .menu-note {
+    text-align:center; margin-top:3rem;
+    padding:2rem 2.5rem; background:var(--ivory-dark);
+    border:1px solid rgba(201,168,76,0.2); max-width:600px; margin-left:auto; margin-right:auto;
+  }
+  .menu-note p { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1rem; color:var(--text-mid); line-height:1.8; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="story.html">Our Story</a>
+  <a href="events.html">Events</a>
+  <a href="family.html">Family</a>
+  <a href="menu.html" class="active">Menu</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="venue.html">Venue</a>
+  <a href="rsvp.html">RSVP</a>
+</nav>
+<main>
+  <div class="page-banner">
+    <p class="page-tag">Dining</p>
+    <h1 class="page-title">The Wedding <em>Menu</em></h1>
+    <div class="gold-rule"></div>
+  </div>
+  <div class="content">
+    <p class="menu-intro reveal">"A feast prepared with love, honouring the flavours of Chennai and the traditions of two beautiful families."</p>
+
+    <div class="menu-tabs reveal">
+      <button class="tab-btn active" onclick="showTab('wedding')">Wedding Lunch</button>
+      <button class="tab-btn" onclick="showTab('reception')">Reception Dinner</button>
+      <button class="tab-btn" onclick="showTab('evening')">Evening Snacks</button>
+    </div>
+
+    <!-- WEDDING LUNCH -->
+    <div class="menu-panel active" id="tab-wedding">
+      <div class="menu-grid">
+        <div class="menu-category reveal">
+          <div class="menu-cat-header"><span class="cat-icon">🥗</span><span class="cat-title">Starters & Chaat</span></div>
+          <div class="menu-items">
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Paneer Tikka</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Dahi Puri</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Mini Idli with Chutney</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Masala Vada</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Onion Pakoda</span><span class="m-tag veg">Veg</span></div>
+          </div>
+        </div>
+        <div class="menu-category reveal" style="transition-delay:0.1s">
+          <div class="menu-cat-header"><span class="cat-icon">🍛</span><span class="cat-title">Main Course</span></div>
+          <div class="menu-items">
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Sambar Rice</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Rasam</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Ven Pongal</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Kootu & Poriyal</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Appalam & Pickle</span><span class="m-tag veg">Veg</span></div>
+          </div>
+        </div>
+        <div class="menu-category reveal" style="transition-delay:0.2s">
+          <div class="menu-cat-header"><span class="cat-icon">🍮</span><span class="cat-title">Sweets & Drinks</span></div>
+          <div class="menu-items">
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Paal Payasam</span><span class="m-tag sweet">Sweet</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Kesari</span><span class="m-tag sweet">Sweet</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Mysore Pak</span><span class="m-tag sweet">Sweet</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Filter Kaapi</span><span class="m-tag hot">Hot</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Neer Mor (Buttermilk)</span><span class="m-tag veg">Cold</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECEPTION DINNER -->
+    <div class="menu-panel" id="tab-reception">
+      <div class="menu-grid">
+        <div class="menu-category reveal">
+          <div class="menu-cat-header"><span class="cat-icon">🍢</span><span class="cat-title">Starters</span></div>
+          <div class="menu-items">
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Paneer Malai Tikka</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Corn Cheese Balls</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Samosa Chaat</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Stuffed Mushrooms</span><span class="m-tag veg">Veg</span></div>
+          </div>
+        </div>
+        <div class="menu-category reveal" style="transition-delay:0.1s">
+          <div class="menu-cat-header"><span class="cat-icon">🍲</span><span class="cat-title">Main Course</span></div>
+          <div class="menu-items">
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Dal Makhani</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Paneer Butter Masala</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Mixed Veg Kurma</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Jeera Rice</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Butter Naan & Roti</span><span class="m-tag veg">Veg</span></div>
+          </div>
+        </div>
+        <div class="menu-category reveal" style="transition-delay:0.2s">
+          <div class="menu-cat-header"><span class="cat-icon">🍨</span><span class="cat-title">Dessert Bar</span></div>
+          <div class="menu-items">
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Gulab Jamun</span><span class="m-tag sweet">Sweet</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Ras Malai</span><span class="m-tag sweet">Sweet</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Live Ice Cream Counter</span><span class="m-tag sweet">Sweet</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Wedding Cake</span><span class="m-tag sweet">Sweet</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVENING SNACKS -->
+    <div class="menu-panel" id="tab-evening">
+      <div class="menu-grid">
+        <div class="menu-category reveal">
+          <div class="menu-cat-header"><span class="cat-icon">🫖</span><span class="cat-title">Tea Time Bites</span></div>
+          <div class="menu-items">
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Pav Bhaji</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Bhel Puri</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Kachori with Chutney</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Vada Pav</span><span class="m-tag veg">Veg</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Murukku & Mixture</span><span class="m-tag veg">Veg</span></div>
+          </div>
+        </div>
+        <div class="menu-category reveal" style="transition-delay:0.1s">
+          <div class="menu-cat-header"><span class="cat-icon">☕</span><span class="cat-title">Beverages</span></div>
+          <div class="menu-items">
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Filter Kaapi Station</span><span class="m-tag hot">Hot</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Masala Chai</span><span class="m-tag hot">Hot</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Fresh Lime Soda</span><span class="m-tag veg">Cold</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Rose Milk</span><span class="m-tag sweet">Cold</span></div>
+            <div class="menu-item"><div class="m-dot"></div><span class="m-name">Tender Coconut Water</span><span class="m-tag veg">Cold</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-note reveal" style="margin-top:3rem">
+      <p>All food is prepared fresh and served hot with love. Please inform the event coordinators of any allergies or dietary requirements and we will be happy to accommodate.</p>
+    </div>
+  </div>
+</main>
+<footer><div class="footer-names">Arjun & Priya</div><div class="footer-date">15 · 11 · 2025 · Chennai</div></footer>
+<script>
+  const obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('visible')),{threshold:0.1});
+  document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+  function showTab(id){
+    document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.getElementById('tab-'+id).classList.add('active');
+    event.target.classList.add('active');
+    document.querySelectorAll('.menu-panel.active .reveal').forEach(el=>{el.classList.remove('visible');setTimeout(()=>el.classList.add('visible'),50);});
+  }
+</script>
+</body>
+</html>

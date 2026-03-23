@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Story — Arjun & Priya</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .couple-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; margin-bottom:5rem;
+  }
+  .img-wrap { position:relative; }
+  .img-placeholder {
+    width:100%; aspect-ratio:3/4;
+    background:linear-gradient(135deg,var(--maroon-deep),var(--maroon));
+    border-radius:2px; display:flex; align-items:center; justify-content:center;
+    font-size:5rem; color:rgba(201,168,76,0.3); position:relative; overflow:hidden;
+  }
+  .img-placeholder::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom,transparent 60%,rgba(74,14,14,0.4)); }
+  .img-frame { position:absolute; inset:-12px; border:1px solid rgba(201,168,76,0.35); border-radius:2px; pointer-events:none; }
+  .img-frame::before { content:''; position:absolute; inset:8px; border:1px solid rgba(201,168,76,0.12); }
+
+  .person-name { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:300; color:var(--maroon-deep); }
+  .person-role { font-family:'Cinzel',serif; font-size:0.62rem; letter-spacing:0.25em; color:var(--gold); text-transform:uppercase; margin:0.4rem 0 1rem; }
+  .person-bio { font-size:0.93rem; line-height:2; color:var(--text-mid); }
+
+  .divider-ornament { text-align:center; color:var(--gold); letter-spacing:1rem; font-size:0.9rem; margin:3rem 0; opacity:0.5; }
+
+  .story-how {
+    background:var(--ivory-dark); padding:4rem; margin:0 0 4rem;
+    border:1px solid rgba(201,168,76,0.25); position:relative; text-align:center;
+  }
+  .story-how::before,.story-how::after { content:'❋'; position:absolute; top:-0.65rem; background:var(--cream); padding:0 0.6rem; font-size:1.1rem; color:var(--gold); }
+  .story-how::before{left:3rem;} .story-how::after{right:3rem;}
+  .how-label { font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:0.3em; color:var(--gold); text-transform:uppercase; margin-bottom:1.2rem; }
+  .how-text { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-style:italic; line-height:1.9; color:var(--maroon); max-width:620px; margin:0 auto 1.5rem; }
+  .how-sub { font-size:0.88rem; color:var(--text-mid); line-height:1.8; max-width:500px; margin:0 auto; }
+
+  .milestones { display:flex; gap:1px; flex-wrap:wrap; }
+  .milestone {
+    flex:1; min-width:200px; background:var(--ivory); padding:2.5rem 2rem; text-align:center;
+    border:1px solid rgba(201,168,76,0.2); margin:0.5px;
+    transition:background 0.3s;
+  }
+  .milestone:hover { background:var(--maroon); }
+  .milestone:hover .ms-year { color:var(--gold-light); }
+  .milestone:hover .ms-label,.milestone:hover .ms-desc { color:var(--gold-pale); }
+  .ms-icon { font-size:2rem; margin-bottom:0.8rem; display:block; }
+  .ms-year { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; color:var(--maroon); margin-bottom:0.3rem; transition:color 0.3s; }
+  .ms-label { font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; margin-bottom:0.4rem; transition:color 0.3s; }
+  .ms-desc { font-size:0.82rem; color:var(--text-mid); transition:color 0.3s; }
+
+  @media(max-width:768px){
+    .couple-grid{grid-template-columns:1fr;gap:3rem;}
+    .story-how{padding:2.5rem 1.5rem;}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="story.html" class="active">Our Story</a>
+  <a href="events.html">Events</a>
+  <a href="family.html">Family</a>
+  <a href="menu.html">Menu</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="venue.html">Venue</a>
+  <a href="rsvp.html">RSVP</a>
+</nav>
+<main>
+  <div class="page-banner">
+    <p class="page-tag">The Couple</p>
+    <h1 class="page-title">Our <em>Story</em></h1>
+    <div class="gold-rule"></div>
+  </div>
+  <div class="content">
+    <div class="couple-grid">
+      <div class="img-wrap reveal-l">
+        <div class="img-placeholder">🤵</div>
+        <div class="img-frame"></div>
+      </div>
+      <div class="reveal-r" style="padding-top:1rem">
+        <div class="person-name">Arjun Sharma</div>
+        <div class="person-role">The Groom</div>
+        <p class="person-bio">A software engineer by profession and an adventure seeker at heart, Arjun grew up in the lanes of T. Nagar, Chennai. He believes the best conversations happen over filter kaapi and long drives on the ECR. When he's not coding, you'll find him on hiking trails or quietly playing the mridangam — a talent he modestly never mentions first.</p>
+        <br>
+        <p class="person-bio">He is the kind of person who shows up — for his friends, for his family, and most importantly, for the people he loves. Ask anyone who knows him, and they'll say the same thing: Arjun makes everything feel a little easier.</p>
+      </div>
+    </div>
+    <div class="divider-ornament">· · · ✦ · · ·</div>
+    <div class="couple-grid" style="margin-bottom:3rem">
+      <div class="reveal-l" style="padding-top:1rem">
+        <div class="person-name">Priya Krishnamurthy</div>
+        <div class="person-role">The Bride</div>
+        <p class="person-bio">A passionate architect who designs spaces that breathe, Priya brings the same thoughtfulness to every relationship she nurtures. Born and raised in Mylapore, she is the kind of person who remembers everyone's favourite dessert and shows up with it unannounced on a hard day.</p>
+        <br>
+        <p class="person-bio">She met Arjun at a mutual friend's wedding — she was the one trying to fix the decorator's mistakes; he was the one watching her with quiet admiration. She noticed eventually. The rest, as they say, is the story you're here to celebrate.</p>
+      </div>
+      <div class="img-wrap reveal-r">
+        <div class="img-placeholder">👰</div>
+        <div class="img-frame"></div>
+      </div>
+    </div>
+
+    <div class="story-how reveal">
+      <div class="how-label">How It Started</div>
+      <p class="how-text">"They said the best love stories are the ones that feel like coming home — and with you, I am finally, irrevocably home."</p>
+      <p class="how-sub">What began as a chance meeting at a wedding in 2022 slowly became late-night calls, shared playlists, and the quiet certainty that this was it. Three years later, they're writing their own vows.</p>
+    </div>
+
+    <p class="section-tag reveal" style="margin-top:4rem">Milestones</p>
+    <h2 class="section-title reveal">How We Got <em>Here</em></h2>
+    <div class="s-rule reveal"></div>
+    <div class="milestones reveal">
+      <div class="milestone"><span class="ms-icon">💫</span><div class="ms-year">2022</div><div class="ms-label">First Meeting</div><div class="ms-desc">At a friend's wedding, Mylapore</div></div>
+      <div class="milestone"><span class="ms-icon">☕</span><div class="ms-year">2022</div><div class="ms-label">First Date</div><div class="ms-desc">Filter kaapi at Murugan Idli Shop</div></div>
+      <div class="milestone"><span class="ms-icon">🌊</span><div class="ms-year">2023</div><div class="ms-label">ECR Road Trip</div><div class="ms-desc">When we knew this was real</div></div>
+      <div class="milestone"><span class="ms-icon">💍</span><div class="ms-year">2024</div><div class="ms-label">Engagement</div><div class="ms-desc">Family blessings & a very special ring</div></div>
+      <div class="milestone"><span class="ms-icon">🎊</span><div class="ms-year">2025</div><div class="ms-label">The Wedding</div><div class="ms-desc">Forever starts here</div></div>
+    </div>
+
+    <div style="text-align:center; margin-top:4rem" class="reveal">
+      <a href="events.html" class="btn-gold">View Event Schedule →</a>
+    </div>
+  </div>
+</main>
+<footer><div class="footer-names">Arjun & Priya</div><div class="footer-date">15 · 11 · 2025 · Chennai</div></footer>
+<script>
+  const obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('visible')),{threshold:0.1});
+  document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

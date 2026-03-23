@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Venue — Arjun & Priya</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .venue-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; margin-bottom:4rem; }
+
+  .venue-card {
+    background:var(--ivory); border:1px solid rgba(201,168,76,0.25); padding:3rem;
+  }
+  .venue-icon { font-size:2.8rem; margin-bottom:1.2rem; display:block; }
+  .venue-name { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; color:var(--maroon-deep); margin-bottom:0.4rem; }
+  .venue-tagline { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.95rem; color:var(--text-mid); margin-bottom:1.5rem; }
+  .venue-address { font-size:0.88rem; color:var(--text-mid); line-height:2; margin-bottom:1.5rem; border-left:2px solid var(--gold); padding-left:1rem; }
+  .venue-row { display:flex; gap:0.6rem; margin-bottom:0.6rem; font-size:0.85rem; align-items:flex-start; }
+  .venue-row-label { font-family:'Cinzel',serif; font-size:0.6rem; letter-spacing:0.12em; color:var(--gold); text-transform:uppercase; min-width:80px; padding-top:0.15rem; }
+  .venue-row-val { color:var(--text-mid); line-height:1.6; }
+
+  .map-embed {
+    width:100%; aspect-ratio:4/3;
+    border:1px solid rgba(201,168,76,0.3);
+    overflow:hidden; border-radius:2px; position:relative;
+  }
+  .map-placeholder {
+    width:100%; height:100%;
+    background:linear-gradient(135deg,var(--maroon-deep),var(--maroon));
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:1rem; cursor:pointer; transition:opacity 0.3s;
+  }
+  .map-placeholder:hover { opacity:0.9; }
+  .map-pin { font-size:3rem; }
+  .map-name { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-style:italic; color:var(--gold-pale); }
+  .map-hint { font-size:0.78rem; color:rgba(245,230,192,0.5); font-family:'Lato',sans-serif; }
+
+  /* HOW TO GET THERE */
+  .how-section { margin:4rem 0; }
+  .how-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; margin-top:2.5rem; }
+  .how-card {
+    padding:2rem 1.5rem; border:1px solid rgba(201,168,76,0.2); background:var(--ivory);
+    text-align:center; transition:all 0.3s;
+  }
+  .how-card:hover { background:var(--maroon); }
+  .how-card:hover .how-title,.how-card:hover .how-desc { color:var(--gold-pale); }
+  .how-icon { font-size:2.2rem; display:block; margin-bottom:0.8rem; }
+  .how-title { font-family:'Cinzel',serif; font-size:0.68rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; margin-bottom:0.5rem; transition:color 0.3s; }
+  .how-desc { font-size:0.83rem; color:var(--text-mid); line-height:1.7; transition:color 0.3s; }
+
+  /* STAYS NEARBY */
+  .stays-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; margin-top:2.5rem; }
+  .stay-card {
+    border:1px solid rgba(201,168,76,0.2); background:var(--ivory); padding:1.8rem;
+    transition:box-shadow 0.3s;
+  }
+  .stay-card:hover { box-shadow:0 8px 24px rgba(107,26,26,0.1); }
+  .stay-name { font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--maroon-deep); margin-bottom:0.3rem; }
+  .stay-dist { font-size:0.78rem; color:var(--gold); margin-bottom:0.5rem; }
+  .stay-desc { font-size:0.82rem; color:var(--text-mid); line-height:1.7; }
+
+  @media(max-width:768px){ .venue-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="story.html">Our Story</a>
+  <a href="events.html">Events</a>
+  <a href="family.html">Family</a>
+  <a href="menu.html">Menu</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="venue.html" class="active">Venue</a>
+  <a href="rsvp.html">RSVP</a>
+</nav>
+<main>
+  <div class="page-banner">
+    <p class="page-tag">Location</p>
+    <h1 class="page-title">Find <em>Us Here</em></h1>
+    <div class="gold-rule"></div>
+  </div>
+  <div class="content">
+    <div class="venue-grid">
+      <div class="venue-card reveal-l">
+        <span class="venue-icon">🏛️</span>
+        <div class="venue-name">The Grand Palace Convention</div>
+        <div class="venue-tagline">Where two families become one</div>
+        <div class="venue-address">
+          No. 42, Anna Salai, Mount Road<br>
+          Chennai – 600 002<br>
+          Tamil Nadu, India
+        </div>
+        <div class="venue-row"><span class="venue-row-label">Wedding</span><span class="venue-row-val">15 Nov · 7:00 AM – 12:00 PM</span></div>
+        <div class="venue-row"><span class="venue-row-label">Reception</span><span class="venue-row-val">15 Nov · 6:30 PM – 10:30 PM</span></div>
+        <div class="venue-row"><span class="venue-row-label">Parking</span><span class="venue-row-val">Free on premises (500+ vehicles)</span></div>
+        <div class="venue-row"><span class="venue-row-label">Metro</span><span class="venue-row-val">Anna Salai / LIC Metro Station (5 min walk)</span></div>
+        <div class="venue-row"><span class="venue-row-label">Phone</span><span class="venue-row-val">+91 44 1234 5678</span></div>
+        <div style="margin-top:1.8rem">
+          <a class="btn-gold" href="#" onclick="alert('Replace with your Google Maps link!')">Open in Google Maps ↗</a>
+        </div>
+      </div>
+      <div class="map-embed reveal-r">
+        <div class="map-placeholder" onclick="alert('Paste your Google Maps embed iframe here!')">
+          <div class="map-pin">📍</div>
+          <div class="map-name">The Grand Palace Convention</div>
+          <div class="map-hint">Click · Replace with Google Maps embed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO GET THERE -->
+    <div class="how-section">
+      <p class="section-tag reveal">Directions</p>
+      <h2 class="section-title reveal">How To <em>Get Here</em></h2>
+      <div class="s-rule reveal"></div>
+      <div class="how-grid">
+        <div class="how-card reveal"><span class="how-icon">🚗</span><div class="how-title">By Car</div><div class="how-desc">Take Anna Salai (NH48) towards Mount Road. Free parking is available on premises for 500+ vehicles.</div></div>
+        <div class="how-card reveal" style="transition-delay:0.1s"><span class="how-icon">🚇</span><div class="how-title">By Metro</div><div class="how-desc">Board the Green Line to Anna Salai Metro. Exit Gate 2 and walk 5 minutes north. The venue is visible from the station.</div></div>
+        <div class="how-card reveal" style="transition-delay:0.2s"><span class="how-icon">🚕</span><div class="how-title">By Cab</div><div class="how-desc">Ola & Uber readily available. Search "Grand Palace Convention, Anna Salai" — drop-off at the main entrance.</div></div>
+        <div class="how-card reveal" style="transition-delay:0.3s"><span class="how-icon">🚌</span><div class="how-title">By Bus</div><div class="how-desc">Routes 19A, 23, 29C, and 70 all stop at Anna Salai. Alight at Mount Road bus stop, 3-minute walk.</div></div>
+      </div>
+    </div>
+
+    <!-- STAYS NEARBY -->
+    <div>
+      <p class="section-tag reveal">Accommodation</p>
+      <h2 class="section-title reveal">Stays <em>Nearby</em></h2>
+      <div class="s-rule reveal"></div>
+      <div class="stays-grid">
+        <div class="stay-card reveal"><div class="stay-name">The Park Chennai</div><div class="stay-dist">0.8 km · Anna Salai</div><div class="stay-desc">Boutique luxury hotel with stunning city views. Book early for the wedding weekend.</div></div>
+        <div class="stay-card reveal" style="transition-delay:0.1s"><div class="stay-name">Taj Connemara</div><div class="stay-dist">1.2 km · Binny Road</div><div class="stay-desc">Heritage luxury hotel. Colonial grandeur with modern comforts — perfect for outstation guests.</div></div>
+        <div class="stay-card reveal" style="transition-delay:0.2s"><div class="stay-name">Ibis Chennai City Centre</div><div class="stay-dist">1.5 km · Periamet</div><div class="stay-desc">Smart and modern, great value for money. Ideal for extended family groups.</div></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:4rem" class="reveal">
+      <a href="rsvp.html" class="btn-gold">Confirm Your Attendance →</a>
+    </div>
+  </div>
+</main>
+<footer><div class="footer-names">Arjun & Priya</div><div class="footer-date">15 · 11 · 2025 · Chennai</div></footer>
+<script>
+  const obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('visible')),{threshold:0.1});
+  document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

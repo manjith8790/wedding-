@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSVP — Arjun & Priya</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .rsvp-outer { max-width:700px; margin:0 auto; }
+
+  .rsvp-card {
+    background:var(--ivory); border:1px solid rgba(201,168,76,0.3);
+    padding:3.5rem 4rem; position:relative;
+  }
+  .rsvp-card::before {
+    content:'✦  ✦  ✦'; position:absolute; top:-0.75rem; left:50%; transform:translateX(-50%);
+    background:var(--cream); padding:0 1.2rem;
+    color:var(--gold); letter-spacing:0.5em; font-size:0.65rem;
+  }
+
+  .form-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+
+  .fg { margin-bottom:1.2rem; }
+  .fg label {
+    display:block; font-family:'Cinzel',serif; font-size:0.62rem;
+    letter-spacing:0.15em; color:var(--maroon); text-transform:uppercase; margin-bottom:0.45rem;
+  }
+  .fg input, .fg select, .fg textarea {
+    width:100%; padding:0.85rem 1rem;
+    border:1px solid rgba(201,168,76,0.3); background:var(--cream);
+    font-family:'Lato',sans-serif; font-size:0.88rem; color:var(--text-dark);
+    outline:none; transition:border-color 0.3s; border-radius:0; appearance:none;
+  }
+  .fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--gold); }
+  .fg textarea { height:95px; resize:vertical; }
+
+  .check-group { display:flex; flex-wrap:wrap; gap:0.6rem; }
+  .ci input[type=checkbox] { display:none; }
+  .ci label {
+    display:inline-block; padding:0.45rem 1.1rem;
+    border:1px solid rgba(201,168,76,0.3); font-size:0.8rem; cursor:pointer;
+    color:var(--text-mid); transition:all 0.2s; font-family:'Lato',sans-serif;
+  }
+  .ci input:checked + label { background:var(--maroon); color:var(--gold-light); border-color:var(--maroon); }
+
+  .radio-group { display:flex; gap:0.6rem; flex-wrap:wrap; }
+  .ri input[type=radio] { display:none; }
+  .ri label {
+    display:inline-block; padding:0.45rem 1.2rem;
+    border:1px solid rgba(201,168,76,0.3); font-size:0.8rem; cursor:pointer;
+    color:var(--text-mid); transition:all 0.2s; font-family:'Lato',sans-serif;
+  }
+  .ri input:checked + label { background:var(--maroon); color:var(--gold-light); border-color:var(--maroon); }
+
+  .divider-thin { height:1px; background:rgba(201,168,76,0.2); margin:1.8rem 0; }
+
+  .submit-btn {
+    width:100%; margin-top:1.5rem; padding:1.1rem;
+    background:var(--maroon); border:1px solid var(--gold);
+    color:var(--gold-light); font-family:'Cinzel',serif;
+    font-size:0.72rem; letter-spacing:0.3em; text-transform:uppercase;
+    cursor:pointer; transition:all 0.35s;
+  }
+  .submit-btn:hover { background:var(--maroon-deep); letter-spacing:0.4em; }
+
+  /* SUCCESS */
+  .rsvp-success { display:none; text-align:center; padding:3rem 1rem; }
+  .rsvp-success.show { display:block; }
+  .s-icon { font-size:4rem; display:block; margin-bottom:1.5rem; }
+  .s-title { font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:300; color:var(--maroon); margin-bottom:0.5rem; }
+  .s-sub { font-size:0.92rem; color:var(--text-mid); line-height:1.8; max-width:400px; margin:0 auto 2rem; }
+
+  /* SIDE INFO */
+  .rsvp-side { margin-top:3rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; }
+  .side-card {
+    padding:1.8rem; border:1px solid rgba(201,168,76,0.2); background:var(--ivory); text-align:center;
+  }
+  .side-icon { font-size:2rem; display:block; margin-bottom:0.7rem; }
+  .side-title { font-family:'Cinzel',serif; font-size:0.65rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; margin-bottom:0.4rem; }
+  .side-val { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--maroon-deep); }
+
+  @media(max-width:640px){
+    .rsvp-card{padding:2.5rem 1.5rem;}
+    .form-grid-2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="story.html">Our Story</a>
+  <a href="events.html">Events</a>
+  <a href="family.html">Family</a>
+  <a href="menu.html">Menu</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="venue.html">Venue</a>
+  <a href="rsvp.html" class="active">RSVP</a>
+</nav>
+<main>
+  <div class="page-banner">
+    <p class="page-tag">Join Us</p>
+    <h1 class="page-title">Confirm Your <em>Attendance</em></h1>
+    <div class="gold-rule"></div>
+  </div>
+  <div class="content">
+    <div class="rsvp-outer">
+      <div class="rsvp-card reveal">
+        <!-- FORM -->
+        <div id="rsvp-form">
+          <div class="form-grid-2">
+            <div class="fg"><label>First Name *</label><input type="text" id="fn" placeholder="Ananya"></div>
+            <div class="fg"><label>Last Name *</label><input type="text" id="ln" placeholder="Suresh"></div>
+          </div>
+          <div class="form-grid-2">
+            <div class="fg"><label>Phone Number *</label><input type="tel" id="ph" placeholder="+91 98765 43210"></div>
+            <div class="fg"><label>Email</label><input type="email" id="em" placeholder="ananya@email.com"></div>
+          </div>
+          <div class="fg">
+            <label>Number of Guests Attending</label>
+            <select id="guests">
+              <option>1 — Just me</option>
+              <option>2 — Two of us</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5+</option>
+            </select>
+          </div>
+
+          <div class="divider-thin"></div>
+
+          <div class="fg">
+            <label>Which Events Are You Attending?</label>
+            <div class="check-group">
+              <div class="ci"><input type="checkbox" id="e1"><label for="e1">Mehendi & Sangeet</label></div>
+              <div class="ci"><input type="checkbox" id="e2"><label for="e2">Haldi</label></div>
+              <div class="ci"><input type="checkbox" id="e3" checked><label for="e3">Wedding Ceremony</label></div>
+              <div class="ci"><input type="checkbox" id="e4" checked><label for="e4">Reception</label></div>
+            </div>
+          </div>
+
+          <div class="fg" style="margin-top:1rem">
+            <label>Meal Preference</label>
+            <div class="radio-group">
+              <div class="ri"><input type="radio" name="meal" id="m1" checked><label for="m1">Vegetarian</label></div>
+              <div class="ri"><input type="radio" name="meal" id="m2"><label for="m2">Jain</label></div>
+            </div>
+          </div>
+
+          <div class="divider-thin"></div>
+
+          <div class="fg">
+            <label>Message for Arjun & Priya (optional)</label>
+            <textarea id="msg" placeholder="Share your wishes and blessings for the couple…"></textarea>
+          </div>
+
+          <button class="submit-btn" onclick="submitRSVP()">Confirm Attendance ✦</button>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="rsvp-success" id="success-box">
+          <span class="s-icon">🎊</span>
+          <div class="s-title">We'll see you there!</div>
+          <p class="s-sub">Thank you, <strong id="s-name">dear guest</strong>. Your attendance has been confirmed. Arjun and Priya are so glad you'll be part of their special day.</p>
+          <a href="venue.html" class="btn-gold">View Venue & Directions →</a>
+        </div>
+      </div>
+
+      <!-- SIDE INFO -->
+      <div class="rsvp-side">
+        <div class="side-card reveal"><span class="side-icon">📅</span><div class="side-title">Wedding Date</div><div class="side-val">15 November 2025</div></div>
+        <div class="side-card reveal" style="transition-delay:0.1s"><span class="side-icon">📍</span><div class="side-title">Venue</div><div class="side-val">Grand Palace Convention, Chennai</div></div>
+        <div class="side-card reveal" style="transition-delay:0.2s"><span class="side-icon">📞</span><div class="side-title">Queries?</div><div class="side-val">+91 98765 00001</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer><div class="footer-names">Arjun & Priya</div><div class="footer-date">15 · 11 · 2025 · Chennai</div></footer>
+<script>
+  const obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('visible')),{threshold:0.1});
+  document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+
+  function submitRSVP(){
+    const fn=document.getElementById('fn').value.trim();
+    const ph=document.getElementById('ph').value.trim();
+    if(!fn){alert('Please enter your name.');return;}
+    if(!ph){alert('Please enter your phone number.');return;}
+    document.getElementById('rsvp-form').style.display='none';
+    document.getElementById('s-name').textContent=fn;
+    document.getElementById('success-box').classList.add('show');
+  }
+</script>
+</body>
+</html>
